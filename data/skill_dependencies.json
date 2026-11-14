@@ -1,0 +1,84 @@
+{
+  "Full Stack Developer": {
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "React",
+      "Python",
+      "Node.js",
+      "Express.js",
+      "REST API",
+      "SQL",
+      "MySQL",
+      "Authentication",
+      "Full Stack Project"
+    ],
+
+    "dependencies": [
+      ["HTML", "CSS"],
+      ["CSS", "JavaScript"],
+      ["JavaScript", "React"],
+      ["JavaScript", "Node.js"],
+      ["Node.js", "Express.js"],
+      ["Express.js", "REST API"],
+      ["SQL", "MySQL"],
+      ["React", "Full Stack Project"],
+      ["REST API", "Full Stack Project"],
+      ["MySQL", "Full Stack Project"],
+      ["Authentication", "Full Stack Project"],
+      ["Git", "Full Stack Project"]
+    ]
+  },
+
+  "AI Engineer": {
+    "skills": [
+      "Python",
+      "Statistics",
+      "NumPy",
+      "Pandas",
+      "Machine Learning",
+      "Deep Learning",
+      "PyTorch",
+      "LLM",
+      "RAG"
+    ],
+
+    "dependencies": [
+      ["Python", "NumPy"],
+      ["Python", "Pandas"],
+      ["Statistics", "Machine Learning"],
+      ["NumPy", "Machine Learning"],
+      ["Pandas", "Machine Learning"],
+      ["Machine Learning", "Deep Learning"],
+      ["Deep Learning", "PyTorch"],
+      ["Deep Learning", "LLM"],
+      ["LLM", "RAG"]
+    ]
+  },
+
+  "Data Scientist": {
+    "skills": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Machine Learning",
+      "Data Visualization"
+    ],
+
+    "dependencies": [
+      ["Python", "NumPy"],
+      ["Python", "Pandas"],
+      ["SQL", "Pandas"],
+      ["Statistics", "Machine Learning"],
+      ["NumPy", "Scikit-learn"],
+      ["Pandas", "Scikit-learn"],
+      ["Scikit-learn", "Machine Learning"],
+      ["Pandas", "Data Visualization"]
+    ]
+  }
+}

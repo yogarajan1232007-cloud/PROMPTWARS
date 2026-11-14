@@ -1,0 +1,141 @@
+FULL STACK DEVELOPMENT LEARNING KNOWLEDGE
+
+TOPIC: HTML
+
+HTML stands for HyperText Markup Language.
+It is used to create the structure of web pages.
+
+Important concepts:
+- HTML elements
+- HTML attributes
+- Forms
+- Semantic HTML
+- Tables
+- Input elements
+
+Practical exercise:
+Create a personal portfolio webpage using HTML.
+
+
+TOPIC: CSS
+
+CSS stands for Cascading Style Sheets.
+It is used to style HTML elements.
+
+Important concepts:
+- Selectors
+- Box model
+- Flexbox
+- CSS Grid
+- Responsive design
+- Media queries
+
+Practical exercise:
+Create a responsive portfolio webpage.
+
+
+TOPIC: JAVASCRIPT
+
+JavaScript is a programming language used to
+make web applications interactive.
+
+Important concepts:
+- Variables
+- Functions
+- Arrays
+- Objects
+- DOM manipulation
+- Events
+- Promises
+- Async and await
+- Fetch API
+
+Practical exercise:
+Build a task management application.
+
+
+TOPIC: REACT
+
+React is a JavaScript library for building
+component-based user interfaces.
+
+Important concepts:
+- Components
+- JSX
+- Props
+- State
+- Hooks
+- useEffect
+- React Router
+- API integration
+
+Practical exercise:
+Build a student dashboard using React.
+
+
+TOPIC: NODE.JS
+
+Node.js is a JavaScript runtime used to build
+server-side applications.
+
+Important concepts:
+- Node.js fundamentals
+- Modules
+- NPM
+- File system
+- Asynchronous programming
+- Environment variables
+
+Practical exercise:
+Build a basic backend server.
+
+
+TOPIC: EXPRESS.JS
+
+Express.js is a Node.js framework used to
+create backend APIs.
+
+Important concepts:
+- Routing
+- Middleware
+- Request and response
+- REST APIs
+- Error handling
+- Authentication
+
+Practical exercise:
+Create a REST API for a student management system.
+
+
+TOPIC: SQL
+
+SQL is used to manage and query relational databases.
+
+Important concepts:
+- SELECT
+- INSERT
+- UPDATE
+- DELETE
+- JOIN
+- GROUP BY
+- Primary keys
+- Foreign keys
+
+Practical exercise:
+Create a student database and perform CRUD operations.
+
+
+TOPIC: MONGODB
+
+MongoDB is a NoSQL document database.
+
+Important concepts:
+- Collections
+- Documents
+- CRUD operations
+- Queries
+- Indexes
+- Aggregation
+
+Practical exercise:
+Create a database for an online learning platform.

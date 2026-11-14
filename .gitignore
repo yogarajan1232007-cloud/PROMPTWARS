@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.pytest_cache/
+*.log
+.vscode/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# Training output
+data/deep_learning/

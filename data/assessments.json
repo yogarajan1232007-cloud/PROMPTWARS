@@ -1,0 +1,109 @@
+{
+  "React": {
+    "Beginner": [
+      {
+        "question": "What is React primarily used for?",
+        "options": [
+          "Database management",
+          "Building user interfaces",
+          "Operating systems",
+          "Network security"
+        ],
+        "answer": 1,
+        "explanation": "React is a JavaScript library used to build user interfaces."
+      },
+      {
+        "question": "What is JSX?",
+        "options": [
+          "A database",
+          "A JavaScript syntax extension",
+          "A CSS framework",
+          "A programming language"
+        ],
+        "answer": 1,
+        "explanation": "JSX allows developers to write HTML-like syntax inside JavaScript."
+      },
+      {
+        "question": "Which method is commonly used to create a React component?",
+        "options": [
+          "A JavaScript function",
+          "A SQL query",
+          "A Python class only",
+          "A CSS selector"
+        ],
+        "answer": 0,
+        "explanation": "Modern React components are commonly written as JavaScript functions."
+      }
+    ],
+    "Intermediate": [
+      {
+        "question": "Which React Hook is used to manage local component state?",
+        "options": [
+          "useEffect",
+          "useState",
+          "useContext",
+          "useRef"
+        ],
+        "answer": 1,
+        "explanation": "useState adds state to functional components."
+      },
+      {
+        "question": "When does useEffect normally run without a dependency array?",
+        "options": [
+          "Only once",
+          "After every render",
+          "Before the first render",
+          "Only when the component is deleted"
+        ],
+        "answer": 1,
+        "explanation": "Without a dependency array, useEffect runs after every committed render."
+      },
+      {
+        "question": "What are props used for in React?",
+        "options": [
+          "Passing data between components",
+          "Creating database tables",
+          "Styling HTML elements",
+          "Starting a server"
+        ],
+        "answer": 0,
+        "explanation": "Props allow parent components to pass data to child components."
+      }
+    ],
+    "Advanced": [
+      {
+        "question": "What is the purpose of React.memo?",
+        "options": [
+          "Database caching",
+          "Preventing unnecessary component re-renders when props are unchanged",
+          "Creating routes",
+          "Managing API authentication"
+        ],
+        "answer": 1,
+        "explanation": "React.memo can skip re-rendering a component when its props are unchanged."
+      },
+      {
+        "question": "Which Hook is commonly used to memoize a calculated value?",
+        "options": [
+          "useState",
+          "useEffect",
+          "useMemo",
+          "useContext"
+        ],
+        "answer": 2,
+        "explanation": "useMemo caches the result of a calculation between renders."
+      },
+      {
+        "question": "What is a React key used for when rendering lists?",
+        "options": [
+          "Encrypting data",
+          "Helping React identify list elements across updates",
+          "Creating CSS classes",
+          "Connecting to databases"
+        ],
+        "answer": 1,
+        "explanation": "Keys help React identify which list elements have changed, moved or been removed."
+      }
+    ]
+  }
+}

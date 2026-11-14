@@ -1,0 +1,38 @@
+[
+    {
+        "id": "fullstack_learning_0",
+        "text": "FULL STACK DEVELOPMENT LEARNING KNOWLEDGE\n\nTOPIC: HTML\n\nHTML stands for HyperText Markup Language.\nIt is used to create the structure of web pages.\n\nImportant concepts:\n- HTML elements\n- HTML attributes\n- Forms\n- Semantic HTML\n- Tables\n- Input elements\n\nPractical exercise:\nCreate a personal portfolio webpage using HTML.\n\n\nTOPIC: CSS\n\nCSS stands for Cascading Style Sheets.\nIt is used to style HTML elements.",
+        "source": "fullstack_learning.txt",
+        "chunk_index": 0
+    },
+    {
+        "id": "fullstack_learning_1",
+        "text": "CSS stands for Cascading Style Sheets.\nIt is used to style HTML elements.\n\nImportant concepts:\n- Selectors\n- Box model\n- Flexbox\n- CSS Grid\n- Responsive design\n- Media queries\n\nPractical exercise:\nCreate a responsive portfolio webpage.\n\n\nTOPIC: JAVASCRIPT\n\nJavaScript is a programming language used to\nmake web applications interactive.\n\nImportant concepts:\n- Variables\n- Functions\n- Arrays\n- Objects\n- DOM manipulation\n- Events\n- Promises\n- Async and await\n- Fetch API",
+        "source": "fullstack_learning.txt",
+        "chunk_index": 1
+    },
+    {
+        "id": "fullstack_learning_2",
+        "text": "Practical exercise:\nBuild a task management application.\n\n\nTOPIC: REACT\n\nReact is a JavaScript library for building\ncomponent-based user interfaces.\n\nImportant concepts:\n- Components\n- JSX\n- Props\n- State\n- Hooks\n- useEffect\n- React Router\n- API integration\n\nPractical exercise:\nBuild a student dashboard using React.\n\n\nTOPIC: NODE.JS\n\nNode.js is a JavaScript runtime used to build\nserver-side applications.",
+        "source": "fullstack_learning.txt",
+        "chunk_index": 2
+    },
+    {
+        "id": "fullstack_learning_3",
+        "text": "Node.js is a JavaScript runtime used to build\nserver-side applications.\n\nImportant concepts:\n- Node.js fundamentals\n- Modules\n- NPM\n- File system\n- Asynchronous programming\n- Environment variables\n\nPractical exercise:\nBuild a basic backend server.\n\n\nTOPIC: EXPRESS.JS\n\nExpress.js is a Node.js framework used to\ncreate backend APIs.\n\nImportant concepts:\n- Routing\n- Middleware\n- Request and response\n- REST APIs\n- Error handling\n- Authentication",
+        "source": "fullstack_learning.txt",
+        "chunk_index": 3
+    },
+    {
+        "id": "fullstack_learning_4",
+        "text": "Practical exercise:\nCreate a REST API for a student management system.\n\n\nTOPIC: SQL\n\nSQL is used to manage and query relational databases.\n\nImportant concepts:\n- SELECT\n- INSERT\n- UPDATE\n- DELETE\n- JOIN\n- GROUP BY\n- Primary keys\n- Foreign keys\n\nPractical exercise:\nCreate a student database and perform CRUD operations.\n\n\nTOPIC: MONGODB\n\nMongoDB is a NoSQL document database.\n\nImportant concepts:\n- Collections\n- Documents\n- CRUD operations\n- Queries\n- Indexes\n- Aggregation",
+        "source": "fullstack_learning.txt",
+        "chunk_index": 4
+    },
+    {
+        "id": "fullstack_learning_5",
+        "text": "Practical exercise:\nCreate a database for an online learning platform.",
+        "source": "fullstack_learning.txt",
+        "chunk_index": 5
+    }
+]

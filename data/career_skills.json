@@ -1,0 +1,43 @@
+{
+  "Full Stack Developer": {
+    "skills": {
+      "HTML": ["frontend", "web development"],
+      "CSS": ["frontend", "styling"],
+      "JavaScript": ["frontend", "programming"],
+      "React": ["frontend", "framework"],
+      "Python": ["backend", "programming"],
+      "Node.js": ["backend", "runtime"],
+      "Express.js": ["backend", "framework"],
+      "REST API": ["backend", "api development"],
+      "SQL": ["database", "query language"],
+      "MySQL": ["database", "relational database"],
+      "MongoDB": ["database", "NoSQL"],
+      "Authentication": ["security", "backend"],
+      "Git": ["version control", "development"]
+    }
+  },
+  "AI Engineer": {
+    "skills": {
+      "Python": ["programming", "backend"],
+      "Machine Learning": ["AI", "model development"],
+      "Deep Learning": ["AI", "neural networks"],
+      "TensorFlow": ["AI", "framework"],
+      "PyTorch": ["AI", "framework"],
+      "RAG": ["generative AI", "retrieval"],
+      "LLM": ["generative AI", "language models"],
+      "Vector Database": ["database", "AI"]
+    }
+  },
+  "Data Scientist": {
+    "skills": {
+      "Python": ["programming", "data analysis"],
+      "SQL": ["database", "data extraction"],
+      "Pandas": ["data analysis", "python"],
+      "NumPy": ["numerical computing", "python"],
+      "Scikit-learn": ["machine learning", "python"],
+      "Statistics": ["mathematics", "analytics"],
+      "Data Visualization": ["analytics", "visualization"],
+      "Deep Learning": ["AI", "neural networks"]
+    }
+  }
+}
