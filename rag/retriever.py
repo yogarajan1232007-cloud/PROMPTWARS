@@ -1,6 +1,6 @@
-from pathlib import Path
+﻿from pathlib import Path
 
-from intelligence.embeddings import SkillEmbeddingEngine
+from intelligence.onnx_embeddings import SkillEmbeddingEngine
 
 from rag.ingestion import DocumentIngestion
 from rag.vector_store import FAISSVectorStore
@@ -23,6 +23,8 @@ class RAGRetriever:
             / "data"
             / "vector_store"
         )
+
+        self.is_loaded = False
 
     def build_knowledge_base(self, knowledge_directory):
 
@@ -63,6 +65,8 @@ class RAGRetriever:
             self.storage_path
         )
 
+        self.is_loaded = True
+
         return {
             "total_documents": len(all_documents),
             "vector_dimension": embeddings.shape[1]
@@ -70,11 +74,21 @@ class RAGRetriever:
 
     def load_knowledge_base(self):
 
+        if self.is_loaded:
+            return
+
         self.vector_store.load(
             self.storage_path
         )
 
+        self.is_loaded = True
+
+        print("RAG knowledge base loaded successfully.")
+
     def retrieve(self, query, top_k=5):
+
+        if not self.is_loaded:
+            self.load_knowledge_base()
 
         query_embedding = self.embedding_engine.encode(
             [query]

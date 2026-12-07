@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from rag.retriever import RAGRetriever
+from rag.resources import get_shared_rag_retriever
 from rag.generator import GeminiGenerator
 
 
@@ -8,7 +8,7 @@ class LearningAgent:
 
     def __init__(self):
 
-        self.retriever = RAGRetriever()
+        self.retriever = get_shared_rag_retriever()
         self.generator = GeminiGenerator()
 
         self.knowledge_directory = (

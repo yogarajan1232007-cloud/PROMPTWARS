@@ -3,7 +3,7 @@ import streamlit as st
 from database.db import SessionLocal
 from database.models import Learner
 
-from agents.orchestrator import SkillMindOrchestrator
+from agents.mentor_agent import MentorAgent
 
 
 # ============================================================
@@ -36,25 +36,6 @@ st.markdown("""
     margin-bottom: 25px;
 }
 
-.metric-card {
-    background: linear-gradient(135deg, #172554, #1e293b);
-    padding: 20px;
-    border-radius: 14px;
-    border: 1px solid #334155;
-    margin-bottom: 12px;
-}
-
-.metric-label {
-    color: #94a3b8;
-    font-size: 13px;
-}
-
-.metric-value {
-    font-size: 27px;
-    font-weight: 800;
-    color: #ffffff;
-}
-
 .section-title {
     font-size: 23px;
     font-weight: 700;
@@ -62,32 +43,18 @@ st.markdown("""
     margin-bottom: 15px;
 }
 
-.success-box {
-    background: #064e3b;
-    padding: 15px;
-    border-radius: 10px;
-    color: #d1fae5;
-}
-
-.warning-box {
-    background: #78350f;
-    padding: 15px;
-    border-radius: 10px;
-    color: #fef3c7;
-}
-
 </style>
 """, unsafe_allow_html=True)
 
 
 # ============================================================
-# CACHED ORCHESTRATOR
+# CACHED AI MENTOR
 # ============================================================
 
 @st.cache_resource
-def get_orchestrator():
+def get_mentor_agent():
 
-    return SkillMindOrchestrator()
+    return MentorAgent()
 
 
 # ============================================================
@@ -109,7 +76,9 @@ def get_learners():
                 "id": learner.id,
                 "name": learner.name,
                 "email": learner.email,
-                "career": learner.target_career
+                "education": learner.education,
+                "target_career": learner.target_career,
+                "experience_level": learner.experience_level
             }
             for learner in learners
         ]
@@ -122,9 +91,6 @@ def get_learners():
 # ============================================================
 # SESSION INITIALIZATION
 # ============================================================
-
-if "mentor_state" not in st.session_state:
-    st.session_state.mentor_state = None
 
 if "mentor_learner_id" not in st.session_state:
     st.session_state.mentor_learner_id = None
@@ -144,8 +110,8 @@ st.markdown(
 
 st.markdown(
     '<div class="subtitle">'
-    'Your intelligent AI career mentor powered by Gemini, '
-    'RAG and multi-agent intelligence.'
+    'Your intelligent AI learning and career mentor '
+    'powered by Gemini and RAG.'
     '</div>',
     unsafe_allow_html=True
 )
@@ -168,7 +134,7 @@ if not learners:
 
 
 learner_options = {
-    f"{learner['name']} | {learner['email']}": learner["id"]
+    f"{learner['name']} | {learner['email']}": learner
     for learner in learners
 }
 
@@ -177,374 +143,74 @@ selected_learner_label = st.selectbox(
     options=list(learner_options.keys())
 )
 
-selected_learner_id = learner_options[
+selected_learner = learner_options[
     selected_learner_label
 ]
 
+selected_learner_id = selected_learner["id"]
 
-# Reset learner-specific state when selection changes
+
+# ============================================================
+# RESET CHAT WHEN LEARNER CHANGES
+# ============================================================
 
 if st.session_state.mentor_learner_id != selected_learner_id:
 
     st.session_state.mentor_learner_id = selected_learner_id
 
-    st.session_state.mentor_state = None
-
     st.session_state.mentor_chat = []
 
 
 # ============================================================
-# GET ORCHESTRATOR
+# LEARNER INFORMATION
 # ============================================================
 
-orchestrator = get_orchestrator()
+with st.container(border=True):
 
+    col1, col2, col3 = st.columns(3)
 
-# ============================================================
-# GENERATE PERSONALIZED REPORT
-# ============================================================
+    with col1:
 
-st.markdown(
-    '<div class="section-title">🧠 Personalized AI Analysis</div>',
-    unsafe_allow_html=True
-)
+        st.caption("LEARNER")
 
-st.write(
-    "Analyze your skills, assessment performance, career goals "
-    "and adaptive learning recommendations."
-)
+        st.write(f"**{selected_learner['name']}**")
 
-if st.button(
-    "✨ Generate My AI Mentor Report",
-    type="primary",
-    use_container_width=True
-):
+    with col2:
 
-    with st.spinner(
-        "SkillMind AI is analyzing your learning profile..."
-    ):
+        st.caption("TARGET CAREER")
 
-        try:
+        st.write(
+            f"**{selected_learner['target_career'] or 'Not specified'}**"
+        )
 
-            result = orchestrator.run(
-                learner_id=selected_learner_id,
-                generate_learning_content=False
-            )
+    with col3:
 
-            st.session_state.mentor_state = result
+        st.caption("EXPERIENCE LEVEL")
 
-            st.session_state.mentor_chat = []
-
-            st.success(
-                "Your personalized AI Mentor report is ready!"
-            )
-
-        except Exception as error:
-
-            st.error(
-                f"Unable to generate AI report: {error}"
-            )
+        st.write(
+            f"**{selected_learner['experience_level'] or 'Beginner'}**"
+        )
 
 
 # ============================================================
-# CHECK REPORT AVAILABILITY
+# INITIALIZE AI MENTOR
 # ============================================================
 
-mentor_state = st.session_state.mentor_state
+try:
 
-if not mentor_state:
+    mentor_agent = get_mentor_agent()
 
-    st.info(
-        "Click 'Generate My AI Mentor Report' to begin "
-        "your personalized AI learning analysis."
+except Exception as error:
+
+    st.error(
+        f"Unable to initialize AI Mentor: {error}"
     )
 
     st.stop()
 
 
 # ============================================================
-# EXTRACT AGENT RESULTS
-# ============================================================
-
-profile = mentor_state.get(
-    "learner_profile", {}
-)
-
-competency = mentor_state.get(
-    "competency_analysis", {}
-)
-
-career = mentor_state.get(
-    "career_analysis", {}
-)
-
-performance = mentor_state.get(
-    "performance_analysis", {}
-)
-
-learning_path = mentor_state.get(
-    "learning_path", {}
-)
-
-adaptive = mentor_state.get(
-    "adaptive_analysis", {}
-)
-
-mentor = mentor_state.get(
-    "mentor_guidance", {}
-)
-
-
-# ============================================================
-# LEARNER OVERVIEW
-# ============================================================
-
-st.divider()
-
-st.markdown(
-    '<div class="section-title">👤 Learner Overview</div>',
-    unsafe_allow_html=True
-)
-
-col1, col2, col3, col4 = st.columns(4)
-
-with col1:
-
-    st.metric(
-        "Learner",
-        profile.get("name", "Learner")
-    )
-
-with col2:
-
-    st.metric(
-        "Target Career",
-        profile.get("target_career", "Not set")
-    )
-
-with col3:
-
-    st.metric(
-        "Experience",
-        profile.get("experience_level", "Beginner")
-    )
-
-with col4:
-
-    st.metric(
-        "Total Skills",
-        competency.get("total_skills", 0)
-    )
-
-
-# ============================================================
-# CAREER READINESS
-# ============================================================
-
-st.markdown(
-    '<div class="section-title">🎯 Career Readiness</div>',
-    unsafe_allow_html=True
-)
-
-target_analysis = career.get("target_career") or {}
-
-career_col1, career_col2, career_col3 = st.columns(3)
-
-with career_col1:
-
-    st.metric(
-        "Career Compatibility",
-        f"{target_analysis.get('compatibility', 0)}%"
-    )
-
-with career_col2:
-
-    st.metric(
-        "Skill Coverage",
-        f"{target_analysis.get('skill_coverage', 0)}%"
-    )
-
-with career_col3:
-
-    st.metric(
-        "Missing Skills",
-        len(learning_path.get("missing_skills", []))
-    )
-
-st.caption(
-    "Career compatibility is a heuristic estimate based on "
-    "available skill evidence, not a hiring probability."
-)
-
-
-# ============================================================
-# PERFORMANCE ANALYSIS
-# ============================================================
-
-st.divider()
-
-st.markdown(
-    '<div class="section-title">📊 Assessment Performance</div>',
-    unsafe_allow_html=True
-)
-
-skill_insights = performance.get(
-    "skill_insights", []
-)
-
-if skill_insights:
-
-    for item in skill_insights:
-
-        skill = item.get("skill", "Unknown")
-
-        score = item.get("latest_score", 0)
-
-        with st.container(border=True):
-
-            col1, col2, col3 = st.columns([2, 2, 2])
-
-            with col1:
-
-                st.write(f"**{skill}**")
-
-            with col2:
-
-                st.progress(
-                    max(0.0, min(float(score) / 100, 1.0))
-                )
-
-                st.caption(f"Score: {score:.2f}%")
-
-            with col3:
-
-                st.write(
-                    item.get("recommendation", "No recommendation")
-                )
-
-else:
-
-    st.info(
-        "No assessments completed yet. Take a SkillProof "
-        "assessment to receive performance insights."
-    )
-
-
-# ============================================================
-# ADAPTIVE LEARNING RECOMMENDATIONS
-# ============================================================
-
-st.divider()
-
-st.markdown(
-    '<div class="section-title">⚡ Adaptive Learning Strategy</div>',
-    unsafe_allow_html=True
-)
-
-adaptive_recommendations = adaptive.get(
-    "recommendations", []
-)
-
-if adaptive_recommendations:
-
-    for item in adaptive_recommendations:
-
-        skill = item.get("skill", "Unknown")
-
-        strategy = item.get(
-            "strategy", "assessment_required"
-        )
-
-        priority = item.get("priority", "Medium")
-
-        with st.container(border=True):
-
-            col1, col2, col3 = st.columns([2, 3, 1])
-
-            with col1:
-
-                st.write(f"**{skill}**")
-
-            with col2:
-
-                st.write(
-                    strategy.replace("_", " ").title()
-                )
-
-            with col3:
-
-                st.write(f"**{priority}**")
-
-else:
-
-    st.info("No adaptive recommendations available.")
-
-
-# ============================================================
-# LEARNING ROADMAP
-# ============================================================
-
-st.divider()
-
-st.markdown(
-    '<div class="section-title">🗺️ Recommended Learning Path</div>',
-    unsafe_allow_html=True
-)
-
-recommended_order = learning_path.get(
-    "recommended_order", []
-)
-
-if recommended_order:
-
-    for index, skill in enumerate(recommended_order, start=1):
-
-        st.write(f"**{index}.** {skill}")
-
-else:
-
-    st.success(
-        "No missing skills in the current dependency roadmap."
-    )
-
-
-# ============================================================
-# GEMINI AI MENTOR REPORT
-# ============================================================
-
-st.divider()
-
-st.markdown(
-    '<div class="section-title">✨ Gemini AI Mentor Report</div>',
-    unsafe_allow_html=True
-)
-
-if mentor.get("success"):
-
-    st.markdown(
-        mentor.get("guidance", "No guidance available.")
-    )
-
-    sources = mentor.get("sources", [])
-
-    if sources:
-
-        with st.expander("📚 Retrieved Knowledge Sources"):
-
-            for source in sources:
-
-                st.write(f"- {source}")
-
-else:
-
-    st.error(
-        "AI Mentor report generation failed: "
-        + mentor.get("error", "Unknown error")
-    )
-
-
-# ============================================================
-# CONVERSATIONAL AI MENTOR
+# CHATBOT HEADER
 # ============================================================
 
 st.divider()
@@ -555,12 +221,19 @@ st.markdown(
 )
 
 st.write(
-    "Ask questions about your skills, career, assessments, "
-    "learning roadmap and technical concepts."
+    "Ask questions about programming, technical concepts, "
+    "career development, learning resources and skills."
+)
+
+st.info(
+    "Your AI Mentor uses the SkillMind knowledge base "
+    "to provide relevant learning guidance."
 )
 
 
-# Display previous messages
+# ============================================================
+# DISPLAY CHAT HISTORY
+# ============================================================
 
 for message in st.session_state.mentor_chat:
 
@@ -570,14 +243,16 @@ for message in st.session_state.mentor_chat:
 
         if message.get("sources"):
 
-            with st.expander("Knowledge Sources"):
+            with st.expander("📚 Knowledge Sources"):
 
                 for source in message["sources"]:
 
                     st.write(f"- {source}")
 
 
-# Chat input
+# ============================================================
+# CHAT INPUT
+# ============================================================
 
 question = st.chat_input(
     "Ask your AI Mentor anything..."
@@ -585,6 +260,8 @@ question = st.chat_input(
 
 
 if question:
+
+    # Save user message
 
     st.session_state.mentor_chat.append({
         "role": "user",
@@ -595,29 +272,35 @@ if question:
 
         st.markdown(question)
 
+    # Generate AI response
+
     with st.chat_message("assistant"):
 
         with st.spinner("Your AI Mentor is thinking..."):
 
-            response = orchestrator.mentor_agent.answer_question(
+            response = mentor_agent.answer_question(
+
                 question=question,
 
-                learner_profile=profile,
+                learner_profile=selected_learner,
 
-                competency_analysis=competency,
+                competency_analysis={},
 
-                career_analysis=career,
+                career_analysis={},
 
-                performance_analysis=performance,
+                performance_analysis={},
 
-                learning_path=learning_path,
+                learning_path={},
 
-                adaptive_analysis=adaptive
+                adaptive_analysis={}
             )
 
             if response.get("success"):
 
-                answer = response["answer"]
+                answer = response.get(
+                    "answer",
+                    "No answer was generated."
+                )
 
                 sources = response.get("sources", [])
 
@@ -631,6 +314,8 @@ if question:
 
                             st.write(f"- {source}")
 
+                # Save successful assistant response
+
                 st.session_state.mentor_chat.append({
                     "role": "assistant",
                     "content": answer,
@@ -640,15 +325,16 @@ if question:
             else:
 
                 error_message = response.get(
-                    "error", "Something went wrong."
+                    "error",
+                    "Something went wrong."
                 )
 
-                st.error(error_message)
+                st.warning(
+                    "Your AI Mentor is temporarily unable to "
+                    "answer. Please try again."
+                )
 
-                st.session_state.mentor_chat.append({
-                    "role": "assistant",
-                    "content": f"Unable to answer: {error_message}"
-                })
+                st.caption(error_message)
 
 
 # ============================================================
@@ -657,7 +343,12 @@ if question:
 
 if st.session_state.mentor_chat:
 
-    if st.button("🗑️ Clear Chat History"):
+    st.divider()
+
+    if st.button(
+        "🗑️ Clear Chat History",
+        use_container_width=True
+    ):
 
         st.session_state.mentor_chat = []
 
@@ -671,6 +362,5 @@ if st.session_state.mentor_chat:
 st.divider()
 
 st.caption(
-    "SKILLMIND AI | Personalized Learning Intelligence | "
-    "Powered by Gemini, RAG and LangGraph"
+    "SKILLMIND AI | AI Mentor | Powered by Gemini and RAG"
 )

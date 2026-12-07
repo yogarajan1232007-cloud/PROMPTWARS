@@ -496,7 +496,7 @@ class SkillMindOrchestrator:
             "final_recommendations": recommendations
         }
 
-    # =========================================
+        # =========================================
     # RUN COMPLETE MULTI-AGENT WORKFLOW
     # =========================================
 
@@ -513,3 +513,33 @@ class SkillMindOrchestrator:
         }
 
         return self.graph.invoke(initial_state)
+
+    # =========================================
+    # RETRY AI MENTOR WITHOUT RERUNNING GRAPH
+    # =========================================
+
+    def regenerate_mentor_guidance(self, state):
+
+        return self.mentor_agent.generate_guidance(
+            learner_profile=state.get("learner_profile", {}),
+
+            competency_analysis=state.get(
+                "competency_analysis", {}
+            ),
+
+            career_analysis=state.get(
+                "career_analysis", {}
+            ),
+
+            performance_analysis=state.get(
+                "performance_analysis", {}
+            ),
+
+            learning_path=state.get(
+                "learning_path", {}
+            ),
+
+            adaptive_analysis=state.get(
+                "adaptive_analysis", {}
+            )
+        )

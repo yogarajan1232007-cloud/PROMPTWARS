@@ -1,8 +1,8 @@
-import json
+﻿import json
 import re
 
 from pathlib import Path
-from intelligence.embeddings import SkillEmbeddingEngine
+from intelligence.onnx_embeddings import SkillEmbeddingEngine
 
 
 class DiscoveryAgent:

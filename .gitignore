@@ -15,3 +15,11 @@ __pycache__/
 
 # Training output
 data/deep_learning/
+# Local deployment/testing environment
+deploy-test-venv/
+onnx-export-venv/
+
+# Local backups and testing files
+*.backup
+embedding_reference.npz
+memory_monitor.py
